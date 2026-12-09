@@ -171,6 +171,7 @@ class UICustomizationController: UIViewController {
         super.viewDidLoad()
         title = "UI Customization"
         self.saveCardText.text = "Securely save my card for later use"
+        self.disableSaveCardSwitch.isOn = Settings.shouldDisableSavingCard
         self.addActionForSwitches()
         navigationItem.rightBarButtonItems = [
             UIBarButtonItem(barButtonSystemItem: .save, target: self, action: #selector(saveChanges(_:)))
@@ -610,7 +611,6 @@ extension UICustomizationController {
 
     @objc fileprivate func disableSaveCard(_ sampleSwitch: UISwitch) {
         Settings.shouldDisableSavingCard = sampleSwitch.isOn
-        disableSaveCardLabel.textColor = sampleSwitch.isOn ? UIColor.white : .black
     }
 }
 

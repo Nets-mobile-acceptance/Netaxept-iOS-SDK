@@ -32,12 +32,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     var window: UIWindow?
 
-    let appNavigation = AppNavigation()
+    private lazy var appNavigation = AppNavigation()
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
 
-        if window == nil { window = UIWindow() }
-        appNavigation.launch(in: window!)
+        if #unavailable(iOS 13.0) {
+            let window = self.window ?? UIWindow(frame: UIScreen.main.bounds)
+            self.window = window
+            appNavigation.launch(in: window)
+        }
         
         Settings.shouldDisableSavingCard = Settings.shouldDisableSavingCard
 
@@ -76,3 +79,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
+@available(iOS 13.0, *)
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    private let appNavigation = AppNavigation()
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        self.window = window
+        appNavigation.launch(in: window)
+        handleRedirects(connectionOptions.urlContexts)
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        handleRedirects(URLContexts)
+    }
+
+    private func handleRedirects(_ contexts: Set<UIOpenURLContext>) {
+        for context in contexts {
+            _ = PiaSDK.willHandleRedirect(with: context.url, andOptions: [:])
+        }
+    }
+}

@@ -8,7 +8,7 @@ This document provides the basic information to include the Netaxept - iOS SDK (
 Need-to-know basics on how to get started:
 * IDE: XCode
 * SDK public APIs can be found in the technical documentation
-* iOS SDK minimum supported iOS version is iOS 9.0
+* iOS SDK minimum supported iOS version is iOS 15.0
 * The PiA - Netaxept Android iOS should be downloaded/retrieved from GitHub
 * Basic knowledge of Native iOS languages (Swift/Objective-C)
 

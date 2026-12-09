@@ -1,6 +1,12 @@
-# PiA - Netaxept iOS SDK v2.7.7
+# PiA - Netaxept iOS SDK v2.8.0
 
 ![](./Resource/NetsLogo.jpg)
+
+**Version 2.8.0 is the latest release and requires iOS 15.0 or later.**
+
+## Legacy iOS support
+
+If your app must support iOS 12, 13, or 14, pin the SDK to **exactly 2.7.7**. This is the final release with iOS 12 support and will receive no further updates.
 
 ## Getting started
 
@@ -15,7 +21,7 @@ Detailed documentation can be found [here](https://nets-mobile-acceptance.github
 
 ## Sample Project
 
-We have provided a sample project, PiaSample, in the repository which is written in Swift 4 and it demonstrates Pia usage and capabilities. To use it download the repo, run **pod install** to download the required libraries and open **PiaSample.xcworkspace**. Then, delete the libs folder with everything in it and follow one of the installation types from below to add **Pia.framework**, either [manual installation](#manually) steps or [Carthage](#carthage). After that, navigate to **ConstantAPI.swift** to add your Merchant Backend URLs and Netaxept Merchant IDs.
+From the repository root, run `unzip Pia.xcframework.zip`, then open `PiaSample/PiaSample.xcworkspace` and select the `PiaSample` scheme. The sample links the extracted framework. Configure your test merchant ID and backend URL in the sample settings before starting a payment. For a physical device, select your signing team in Xcode.
 
 ## Project status
 Supported payment methods:
@@ -28,7 +34,7 @@ Supported payment methods:
 * MobilePay
 
 ## Requirements
-* PiA iOS SDK requires iOS 12 or above.
+* PiA iOS SDK requires iOS 15.0 or later.
 * Card scanning functionality requires *Camera Permission*, the camera usage must be added to *Info.plist* file in the host application.
 
 ```
@@ -43,7 +49,7 @@ You can use Swift Package Manager to integrate PiaSDK into your Xcode project.
 
 * In Xcode, select "File" > "Swift Packages" > "Add Package Dependency...".
 * Enter the URL of this repository: `https://github.com/Nets-mobile-acceptance/Netaxept-iOS-SDK`.
-* Specify the version rule as desired (e.g., `from: "2.7.7"`) or use main branch
+* Specify the version rule as desired (e.g., `from: "2.8.0"`) or use main branch
 * Click "Next" and then "Finish".
 
 **Usage:**

@@ -64,7 +64,7 @@ In Terminal, navigate to the reactPia project’s ios subdirectory if exists or 
 require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
 
-# platform :ios, '9.0'
+platform :ios, '15.0'
 
 target 'ReactPia' do
  # Comment the next line if you don't want to use dynamic frameworks

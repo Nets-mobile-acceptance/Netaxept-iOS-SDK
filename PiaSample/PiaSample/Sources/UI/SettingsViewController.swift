@@ -129,6 +129,7 @@ class SettingsViewController: UIViewController {
     @IBOutlet weak var phoneNumberTextField: UITextField!
     @IBOutlet weak var systemAuthenticationSwitch: UISwitch!
     @IBOutlet weak var testModeSwitch: UISwitch!
+    @IBOutlet weak var disableSaveCardSwitch: UISwitch!
     @IBOutlet weak var changeCustomerIDView: UIView!
     @IBOutlet weak var changePhoneNumberView: UIView!
     @IBOutlet weak var disableCardIOSwitch: UISwitch!
@@ -220,6 +221,7 @@ class SettingsViewController: UIViewController {
         customCardSchemeImageSwitch.isOn = Settings.customCardSchemeImage
 
         [testModeSwitch,
+         disableSaveCardSwitch,
          systemAuthenticationSwitch,
          disableCardIOSwitch,
          includeOnlyVisaSchemeSwitch,
@@ -230,9 +232,15 @@ class SettingsViewController: UIViewController {
         self.disableCardIOStackView.isHidden = true
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        disableSaveCardSwitch.isOn = Settings.shouldDisableSavingCard
+    }
+
     @objc private func toggle(_ switchControl: UISwitch) {
         switch switchControl {
         case testModeSwitch: delegate.isTestMode = switchControl.isOn
+        case disableSaveCardSwitch: Settings.shouldDisableSavingCard = switchControl.isOn
         case includeOnlyVisaSchemeSwitch:
             Merchant.excludedCardSchemeSet = !switchControl.isOn ? [] : [
                 .coBrandedDankort,.masterCard

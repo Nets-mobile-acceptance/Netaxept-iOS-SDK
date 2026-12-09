@@ -354,7 +354,7 @@
         <section class="section">
           <div class="section-content top-matter">
             
-            <h1 id='pia-netaxept-ios-sdk-v2-7-3' class='heading'>PiA - Netaxept iOS SDK v2.7.3</h1>
+            <h1 id='pia-netaxept-ios-sdk-v2-8-0' class='heading'>PiA - Netaxept iOS SDK v2.8.0</h1>
 
 <p><img src="./Resource/NetsLogo.jpg" alt=""></p>
 <h2 id='getting-started' class='heading'>Getting started</h2>
@@ -373,7 +373,7 @@
 </tbody></table>
 <h2 id='sample-project' class='heading'>Sample Project</h2>
 
-<p>We have provided a sample project, PiaSample, in the repository which is written in Swift 4 and it demonstrates Pia usage and capabilities. To use it download the repo, run <strong>pod install</strong> to download the required libraries and open <strong>PiaSample.xcworkspace</strong>. Then, delete the libs folder with everything in it and follow one of the installation types from below to add <strong>Pia.framework</strong>, either <a href="#manually">manual installation</a> steps or <a href="#carthage">Carthage</a>. After that, navigate to <strong>ConstantAPI.swift</strong> to add your Merchant Backend URLs and Netaxept Merchant IDs.</p>
+<p>From the repository root, run <code>unzip Pia.xcframework.zip</code>, then open <code>PiaSample/PiaSample.xcworkspace</code> and select the <code>PiaSample</code> scheme. The sample links the extracted framework. Configure your test merchant ID and backend URL in the sample settings before starting a payment. For a physical device, select your signing team in Xcode.</p>
 <h2 id='project-status' class='heading'>Project status</h2>
 
 <p>Supported payment methods:</p>
@@ -390,12 +390,14 @@
 <h2 id='requirements' class='heading'>Requirements</h2>
 
 <ul>
-<li>PiA iOS SDK requires iOS 12 or above.</li>
+<li>PiA iOS SDK requires iOS 15.0 or later.</li>
 <li>Card scanning functionality requires <em>Camera Permission</em>, the camera usage must be added to <em>Info.plist</em> file in the host application.</li>
 </ul>
 <pre class="highlight plaintext"><code>Key    :  Privacy - Camera Usage Description   
 Value  :  $(PRODUCT_NAME) camera us
 </code></pre>
+<h3 id='legacy-ios-support' class='heading'>Legacy iOS support</h3>
+<p>If your app must support iOS 12, 13, or 14, pin the SDK to <strong>exactly 2.7.7</strong>. This is the final release with iOS 12 support and will receive no further updates.</p>
 <h2 id='installation' class='heading'>Installation</h2>
 <h3 id='swift-package-manager' class='heading'>Swift Package Manager</h3>
 
@@ -404,7 +406,7 @@ Value  :  $(PRODUCT_NAME) camera us
 <ul>
 <li>In Xcode, select &ldquo;File&rdquo; &gt; &ldquo;Swift Packages&rdquo; &gt; &ldquo;Add Package Dependency&hellip;&rdquo;.</li>
 <li>Enter the URL of this repository: <code>https://github.com/Nets-mobile-acceptance/Netaxept-iOS-SDK</code>.</li>
-<li>Specify the version rule as desired (e.g., <code>from: &quot;2.7.3&quot;</code>) or use main branch</li>
+<li>Specify the version rule as desired (e.g., <code>from: &quot;2.8.0&quot;</code>) or use main branch</li>
 <li>Click &ldquo;Next&rdquo; and then &ldquo;Finish&rdquo;.</li>
 </ul>
 
