@@ -1,8 +1,8 @@
-# PiA - Netaxept iOS SDK v2.8.0
+# PiA - Netaxept iOS SDK v2.8.1
 
 ![](./Resource/NetsLogo.jpg)
 
-**Version 2.8.0 is the latest release and requires iOS 15.0 or later.**
+**Version 2.8.1 is the latest release and requires iOS 15.0 or later.**
 
 ## Legacy iOS support
 
@@ -49,7 +49,7 @@ You can use Swift Package Manager to integrate PiaSDK into your Xcode project.
 
 * In Xcode, select "File" > "Swift Packages" > "Add Package Dependency...".
 * Enter the URL of this repository: `https://github.com/Nets-mobile-acceptance/Netaxept-iOS-SDK`.
-* Specify the version rule as desired (e.g., `from: "2.8.0"`) or use main branch
+* Specify the version rule as desired (e.g., `from: "2.8.1"`) or use main branch
 * Click "Next" and then "Finish".
 
 **Usage:**

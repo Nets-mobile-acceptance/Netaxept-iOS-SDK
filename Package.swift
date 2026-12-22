@@ -11,8 +11,8 @@ let package = Package(
    targets: [
       .binaryTarget(
          name: "Pia",
-         url: "https://github.com/Nets-mobile-acceptance/Netaxept-iOS-SDK/releases/download/2.8.0/Pia.xcframework.zip",
-         checksum: "42d9fee9ade84754667993039d0963cb94c3534e4d90f698cf6da2cd10f8838f"
+         url: "https://github.com/Nets-mobile-acceptance/Netaxept-iOS-SDK/releases/download/2.8.1/Pia.xcframework.zip",
+         checksum: "d0677a65bfabbc7c5d4d3d2d1f4ad3b95c99db51db0111e82b1890652fc5eefb"
       )
    ]
 )
